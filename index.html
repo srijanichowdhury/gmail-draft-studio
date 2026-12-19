@@ -1,6 +1,99 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Postroom · Gmail draft studio</title><link rel="stylesheet" href="style.css"><script async src="https://accounts.google.com/gsi/client"></script><script defer src="app.js?v=2"></script></head><body>
-<header><strong><i>✉</i> Postroom</strong><span>Gmail workspace</span></header>
-<main><h1>Draft studio<span>.</span></h1><p>Choose a template, tailor your message, and save a draft to Gmail.</p>
-<div class="layout"><aside><h2>Template library</h2><div id="library"></div><button id="add">＋ New template</button><small>Templates are saved in this browser.</small><button id="configure">Connection settings</button></aside>
-<form id="editor"><div class="top"><h2>Compose draft</h2><button type="button" id="connect">Choose sender</button></div><small id="sender">Gmail disconnected</small><label>Template name<input id="name" required maxlength="100"></label><label>To<input id="to" required type="email" multiple placeholder="alex@example.com, sam@example.com"></label><details><summary>Cc and Bcc</summary><label>Cc<input id="cc" type="email" multiple></label><label>Bcc<input id="bcc" type="email" multiple></label></details><label>Subject<input id="subject" required maxlength="140"></label><label>Message<textarea id="body" rows="9" required></textarea></label><footer><small id="saved">Saved locally</small><button class="primary">Create Gmail draft ↗</button></footer></form></div><p role="status" id="status"></p></main>
-<dialog id="settings"><form method="dialog"><h2>Connect Gmail</h2><p>Enter the Google OAuth web client ID configured for this site's origin.</p><label>Public client ID<input id="client" placeholder="…apps.googleusercontent.com"></label><footer><button value="cancel">Cancel</button><button class="primary" value="save">Save settings</button></footer></form></dialog></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Postroom · Gmail draft studio</title>
+<link rel="stylesheet" href="style.css?v=3">
+<script async src="https://accounts.google.com/gsi/client">
+</script>
+<script defer src="templates.js?v=3">
+</script>
+<script defer src="app.js?v=3">
+</script>
+</head>
+<body>
+<header>
+<strong>
+<i>✉</i> Postroom</strong>
+<span>Gmail workspace</span>
+</header>
+<main>
+<h1>Draft studio<span>.</span>
+</h1>
+<p>Fill in the details once and preview your email before saving it to Gmail.</p>
+<div class="layout">
+<aside>
+<h2>Template library</h2>
+<div id="library">
+</div>
+<button id="add">＋ New template</button>
+<small>Templates are saved in this browser.</small>
+<button id="configure">Connection settings</button>
+</aside>
+<form id="editor">
+<div class="top">
+<h2>Compose draft</h2>
+<button type="button" id="connect">Choose sender</button>
+</div>
+<small id="sender">Gmail disconnected</small>
+<div class="tabs">
+<button type="button" id="fill">Personalize</button>
+<button type="button" id="edit">Edit template</button>
+</div>
+<section id="editing">
+<label>Template name<input id="name" required maxlength="100">
+</label>
+<label>Subject<input id="subject" required maxlength="140">
+</label>
+<label>Message<textarea id="body" rows="9" required>
+</textarea>
+</label>
+<p class="hint">Use {{Name}} or any {{Custom field}} in your subject or message. Repeated fields update together.</p>
+</section>
+<label>To<input id="to" required type="email" multiple placeholder="alex@example.com, sam@example.com">
+</label>
+<small>Separate addresses with commas. Everyone receives the same message.</small>
+<details>
+<summary>Cc and Bcc</summary>
+<label>Cc<input id="cc" type="email" multiple>
+</label>
+<label>Bcc<input id="bcc" type="email" multiple>
+</label>
+</details>
+<section id="personal">
+<div id="inputs">
+</div>
+<p class="hint" id="guide">
+</p>
+</section>
+<section class="preview">
+<small>GMAIL PREVIEW</small>
+<h3 id="headline">
+</h3>
+<div id="letter">
+</div>
+</section>
+<footer>
+<small id="saved">Saved locally</small>
+<button class="primary">Create Gmail draft ↗</button>
+</footer>
+</form>
+</div>
+<p role="status" id="status">
+</p>
+</main>
+<dialog id="settings">
+<form method="dialog">
+<h2>Connect Gmail</h2>
+<p>Enter the Google OAuth web client ID configured for this site's origin.</p>
+<label>Public client ID<input id="client" placeholder="…apps.googleusercontent.com">
+</label>
+<footer>
+<button value="cancel">Cancel</button>
+<button class="primary" value="save">Save settings</button>
+</footer>
+</form>
+</dialog>
+</body>
+</html>
